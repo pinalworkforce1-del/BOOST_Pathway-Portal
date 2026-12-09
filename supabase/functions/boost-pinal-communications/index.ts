@@ -218,7 +218,7 @@ Deno.serve(async(req)=>{
    if(path==="ready"){
      const {data:progress,error:pr}=await db.from("boost_module_progress").select("module_id,status").eq("region","Pinal County").eq("user_id",j.user_id).in("module_id",["financial","ai"]);
      if(pr)return reply({error:"Foundation progress could not be verified."},503);
-     const done=(id:string)=>j.journey_data?.progress?.[id]==="complete"||(progress||[]).some(x=>x.module_id===id&&x.status==="complete");
+     const done=(id:string)=>j.journey_data?.progress?.[id]==="complete"||(progress||[]).some(x=>x.module_id===id&&["complete","completed"].includes(x.status));
      if(!done("financial")||!done("ai"))return reply({error:"Complete Financial Habits and AI & You before sending the Ready 2 Work invitation."},403);
    }
   }
