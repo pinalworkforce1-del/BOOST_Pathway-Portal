@@ -346,7 +346,7 @@
     context.dataset.pinalAskRosieContext='1';
     document.head.appendChild(context);
     const s=document.createElement('script');
-    s.src='assets/js/pinal-ask-rosie-v1.js?v=20260912rosie4';
+    s.src='assets/js/pinal-ask-rosie-v1.js?v=20261211-guest2';
     s.dataset.pinalAskRosie='1';
     s.onerror=()=>console.warn('Ask Rosie could not load.');
     document.head.appendChild(s);
