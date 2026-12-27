@@ -10,3 +10,5 @@
 - Health check: optional sharing can fail open to private access; no visitor contact details are required to use the workshops. 
 
 - Résumé 101 (`resume`) is included in the catalog and engagement reports via migration `20261227021815_pinal_boost_workshop_resume_101`; its separate same-origin workshop page uses the same opt-in session. Rosie is an optional explicitly approved AI service; no résumé exercise content is written to engagement records.
+
+- Interviews 101 (`interviews`) uses the existing separate consent-based engagement scope and the same 180-day retention, via migration `20261227221706_pinal_boost_workshop_interviews_101`. No recordings, transcripts or evaluations are stored by engagement.

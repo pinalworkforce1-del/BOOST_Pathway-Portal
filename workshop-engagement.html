@@ -19,7 +19,7 @@
 'use strict';
 (function(){
 const $=id=>document.getElementById(id),cfg=window.PINAL_BOOST_CONFIG||{},base=cfg.url||cfg.supabaseUrl,anon=cfg.key||cfg.supabaseAnonKey,TOKEN_KEY='boost-coach-staff-token-v1';
-const catalog={ai:'AI & You',job:'48-Hour Job Search',money:'Money Skills Nobody Taught You',skills:'Skills That Drive Your Career',career:'Navigating Your Career',apply:'Apply Smarter, Not More',discover:'Discover Your Career',resume:'Résumé 101'};
+const catalog={ai:'AI & You',job:'48-Hour Job Search',money:'Money Skills Nobody Taught You',skills:'Skills That Drive Your Career',career:'Navigating Your Career',apply:'Apply Smarter, Not More',discover:'Discover Your Career',resume:'Résumé 101',interviews:'Interviews 101'};
 let offset=0,serial=0,detailSerial=0,searchTerm='',busy=false;
 const token=()=>{try{return localStorage.getItem(TOKEN_KEY)||''}catch{return ''}};
 function make(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);if(cls)e.className=cls;return e}
