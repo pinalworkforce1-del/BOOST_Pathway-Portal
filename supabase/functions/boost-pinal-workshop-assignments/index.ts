@@ -30,6 +30,17 @@ Deno.serve(async req=>{
  let b:any;try{b=await read(req)}catch{return respond({error:"Invalid request"},400)}
  if(!b||typeof b!=="object"||Array.isArray(b))return respond({error:"Invalid request"},400);
  try{
+  // One staff-authorized page for the entire Pinal dashboard: no per-card fetches.
+  if(b.action==="staff_board"){
+   if(!await staff(req))return respond({error:"Sign in to authorized Pinal Coach View."},401);
+   const cursor=b.cursor??null;
+   if(cursor!==null&&!uuid(cursor))return respond({error:"Invalid assignment cursor"},400);
+   const params:Record<string,string>={select:"journey_id,"+fields,cancelled_at:"is.null",order:"id.asc",limit:"200"};
+   if(cursor)params.id="gt."+cursor;
+   const rows=await db(query("pinal_workshop_assignments",params));
+   if(!Array.isArray(rows))throw Error("Invalid assignment response");
+   return respond({assignments:rows,next_cursor:rows.length===200?rows[rows.length-1].id:null});
+  }
   if(["staff_list","staff_assign","staff_remove"].includes(b.action)){
    const actor=await staff(req);if(!actor)return respond({error:"Sign in to authorized Pinal Coach View."},401);
    if(!uuid(b.journey_id))return respond({error:"Invalid participant"},400);

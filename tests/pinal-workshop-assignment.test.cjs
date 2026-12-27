@@ -17,6 +17,9 @@ vm.createContext(ctx);vm.runInContext(stripTypeScriptTypes(fs.readFileSync('supa
 const post=(body,extra={})=>handler(new Request(urlRoot+'/functions/v1/boost-pinal-workshop-assignments',{method:'POST',headers:{origin,'Content-Type':'application/json',authorization:'Bearer '+('a'.repeat(50)),...extra},body:JSON.stringify(body)}));
 (async()=>{
  let r=await post({action:'staff_list',journey_id:id});assert.equal(r.status,401);assert.equal(calls.length,0);
+ r=await post({action:'staff_board'});assert.equal(r.status,401);assert.equal(calls.length,0);
+ r=await post({action:'staff_board',cursor:'bad'},{'x-boost-staff-token':'a'.repeat(64)});assert.equal(r.status,400);assert(!calls.some(c=>c.path.endsWith('/pinal_workshop_assignments')));calls=[];
+ r=await post({action:'staff_board',cursor:id},{'x-boost-staff-token':'a'.repeat(64)});assert.equal(r.status,200);assert.equal((await r.json()).assignments.length,1);assert(calls.some(c=>c.path.endsWith('/pinal_workshop_assignments')));calls=[];
  r=await post({action:'staff_assign',journey_id:id,workshops:['resume','interviews']},{'x-boost-staff-token':'a'.repeat(64)});assert.equal(r.status,200);assert(calls.some(c=>c.path.endsWith('/rpc/pinal_workshop_assign')));calls=[];
  staff=false;r=await post({action:'staff_remove',journey_id:id,workshop:'resume'},{'x-boost-staff-token':'a'.repeat(64)});assert.equal(r.status,401);assert.equal(calls.length,1);calls=[];
  r=await post({action:'participant_list'},{origin:'https://bad.example'});assert.equal(r.status,403);assert.equal(calls.length,0);
