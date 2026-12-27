@@ -3,7 +3,7 @@ const URL_ROOT=Deno.env.get("SUPABASE_URL")!;
 const SERVICE=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const WORKSHOP_ORIGIN="https://workshops.boostpathways.org";
 const STAFF_ORIGINS=new Set(["https://pinal.boostpathways.org"]);
-const CATALOG=new Set(["job","career","apply","skills","money","discover","ai"]);
+const CATALOG=new Set(["job","career","apply","skills","money","discover","ai","resume"]);
 const enc=new TextEncoder();
 const uuid=(v:unknown):v is string=>typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 const hash=(v:unknown):v is string=>typeof v==="string"&&/^[a-f0-9]{64}$/.test(v);

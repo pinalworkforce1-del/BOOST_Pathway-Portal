@@ -8,3 +8,5 @@
 - Retention: 180 days after last registered visit/activity; daily pg_cron job pinal-boost-workshop-retention-v1 deletes expired visitor rows and cascades only to their workshop sessions/visits. Supabase backup retention is managed separately.
 - Applied migration: 20261224162046_pinal_boost_workshop_engagement_v1. Edge function boost-workshop-engagement uses its own authorization logic and server-only Supabase credentials.
 - Health check: optional sharing can fail open to private access; no visitor contact details are required to use the workshops. 
+
+- Résumé 101 (`resume`) is included in the catalog and engagement reports via migration `20261227021815_pinal_boost_workshop_resume_101`; its separate same-origin workshop page uses the same opt-in session. Rosie is an optional explicitly approved AI service; no résumé exercise content is written to engagement records.
