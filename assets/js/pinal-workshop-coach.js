@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const catalog={resume:'Résumé 101',interviews:'Interviews 101'},total={resume:7,interviews:8};
+const catalog={resume:'Résumé 101',interviews:'Interviews 101','soft-skills':'Soft Skills 101'},total={resume:7,interviews:8,'soft-skills':7};
 const key='boost-coach-staff-token-v1', cfg=window.PINAL_BOOST_CONFIG||{}, endpoint=(cfg.url||cfg.supabaseUrl)+'/functions/v1/boost-pinal-workshop-assignments';
 const token=()=>localStorage.getItem(key)||'';
 const count=m=>Number(m||0).toString(2).replace(/0/g,'').length;
