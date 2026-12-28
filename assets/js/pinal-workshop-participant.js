@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const ORIGIN='https://workshops.boostpathways.org', CATALOG={resume:{name:'Résumé 101',url:'/resume-101',total:7},interviews:{name:'Interviews 101',url:'/interviews-101',total:8}};
+const ORIGIN='https://workshops.boostpathways.org', CATALOG={resume:{name:'Résumé 101',url:'/resume-101',total:7},interviews:{name:'Interviews 101',url:'/interviews-101',total:8},'soft-skills':{name:'Soft Skills 101',url:'/soft-skills-101',total:7}};
 const count=m=>Number(m||0).toString(2).replace(/0/g,'').length;
 let box,list,status,client,owner=null,rows=[],tab=null,active=null,queue=Promise.resolve(),generation=0;
 const elt=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e};
