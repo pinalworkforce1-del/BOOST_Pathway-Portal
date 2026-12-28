@@ -2,7 +2,7 @@ const root=Deno.env.get("SUPABASE_URL")!, service=Deno.env.get("SUPABASE_SERVICE
 const origin="https://pinal.boostpathways.org";
 const headers={apikey:service,Authorization:"Bearer "+service,"Content-Type":"application/json"};
 const uuid=(v:unknown):v is string=>typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
-const slugs=new Set(["resume","interviews"]);
+const slugs=new Set(["resume","interviews","soft-skills"]);
 const fields="id,workshop,assigned_at,due_date,section_mask,started_at,last_activity_at,completed_at,active_seconds";
 const respond=(data:unknown,status=200)=>new Response(status===204?null:JSON.stringify(data),{status,headers:{"Content-Type":"application/json","Cache-Control":"no-store","Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-boost-staff-token, x-client-info","Vary":"Origin","X-Content-Type-Options":"nosniff"}});
 async function db(path:string,method="GET",body?:unknown){const r=await fetch(root+"/rest/v1/"+path,{method,headers:{...headers,Prefer:"return=representation"},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error("Database request failed");return r.status===204?null:await r.json()}
@@ -48,7 +48,7 @@ Deno.serve(async req=>{
    if(journeys.length!==1)return respond({error:"Participant not found in Pinal."},404);
    if(b.action==="staff_assign"){
     const w=b.workshops,due=b.due_date||null;
-    if(!Array.isArray(w)||w.length<1||w.length>2||w.some(x=>!slugs.has(x))||due!==null&&(typeof due!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(due)||!Number.isFinite(Date.parse(due))))return respond({error:"Select a valid workshop and due date."},400);
+    if(!Array.isArray(w)||w.length<1||w.length>3||w.some(x=>!slugs.has(x))||due!==null&&(typeof due!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(due)||!Number.isFinite(Date.parse(due))))return respond({error:"Select a valid workshop and due date."},400);
     await db("rpc/pinal_workshop_assign","POST",{p_journey:b.journey_id,p_slugs:w,p_due:due,p_actor:actor});
    }
    if(b.action==="staff_remove"){
