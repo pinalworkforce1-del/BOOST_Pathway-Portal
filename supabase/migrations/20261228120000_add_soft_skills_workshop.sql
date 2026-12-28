@@ -2,6 +2,10 @@
 alter table public.pinal_workshop_assignments
   drop constraint if exists pinal_workshop_assignments_workshop_check;
 alter table public.pinal_workshop_assignments
+  drop constraint if exists pinal_workshop_assignments_check;
+alter table public.pinal_workshop_assignments
+  drop constraint if exists pinal_workshop_assignments_check1;
+alter table public.pinal_workshop_assignments
   add constraint pinal_workshop_assignments_workshop_check
   check (workshop in ('resume','interviews','soft-skills'));
 
